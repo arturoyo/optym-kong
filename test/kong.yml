@@ -1,0 +1,17 @@
+_format_version: "3.0"
+
+services:
+  - name: llm-upstream
+    url: http://172.17.0.1:8081
+    routes:
+      - name: llm-route
+        paths:
+          - /v1/chat/completions
+        methods:
+          - POST
+    plugins:
+      - name: optym
+        config:
+          api_key: "test_kong_plugin_key"
+          base_url: "http://172.17.0.1:8081/v1"
+          timeout: 10
